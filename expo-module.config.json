@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android", "web"],
+  "apple": {
+    "modules": ["ReactNativePosBarcodeScannerModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.posbarcodescanner.ReactNativePosBarcodeScannerModule"]
+  }
+}

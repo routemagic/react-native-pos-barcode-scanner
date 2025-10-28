@@ -1,0 +1,43 @@
+{
+  "name": "react-native-pos-barcode-scanner",
+  "version": "0.1.0",
+  "description": "An expo module to enable POS barcode scanning support on POS android devices",
+  "main": "build/index.js",
+  "types": "build/index.d.ts",
+  "scripts": {
+    "build": "expo-module build",
+    "clean": "expo-module clean",
+    "lint": "expo-module lint",
+    "test": "expo-module test",
+    "prepare": "expo-module prepare",
+    "prepublishOnly": "expo-module prepublishOnly",
+    "expo-module": "expo-module",
+    "open:ios": "xed example/ios",
+    "open:android": "open -a \"Android Studio\" example/android"
+  },
+  "keywords": [
+    "react-native",
+    "expo",
+    "react-native-pos-barcode-scanner",
+    "ReactNativePosBarcodeScanner"
+  ],
+  "repository": "https://github.com/vasu2001/react-native-pos-barcode-scanner",
+  "bugs": {
+    "url": "https://github.com/vasu2001/react-native-pos-barcode-scanner/issues"
+  },
+  "author": "Vasu <vasu@datainsights.ae> (https://github.com/vasu2001)",
+  "license": "MIT",
+  "homepage": "https://github.com/vasu2001/react-native-pos-barcode-scanner#readme",
+  "dependencies": {},
+  "devDependencies": {
+    "@types/react": "~19.1.0",
+    "expo-module-scripts": "^5.0.7",
+    "expo": "^54.0.18",
+    "react-native": "0.81.5"
+  },
+  "peerDependencies": {
+    "expo": "*",
+    "react": "*",
+    "react-native": "*"
+  }
+}
