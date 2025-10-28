@@ -1,9 +1,9 @@
-import { useEvent } from 'expo';
-import ReactNativePosBarcodeScanner, { ReactNativePosBarcodeScannerView } from 'react-native-pos-barcode-scanner';
-import { Button, SafeAreaView, ScrollView, Text, View } from 'react-native';
+import { useEvent } from "expo";
+import ReactNativePosBarcodeScanner from "react-native-pos-barcode-scanner";
+import { Button, SafeAreaView, ScrollView, Text, View } from "react-native";
 
 export default function App() {
-  const onChangePayload = useEvent(ReactNativePosBarcodeScanner, 'onChange');
+  const onChangePayload = useEvent(ReactNativePosBarcodeScanner, "onChange");
 
   return (
     <SafeAreaView style={styles.container}>
@@ -19,19 +19,14 @@ export default function App() {
           <Button
             title="Set value"
             onPress={async () => {
-              await ReactNativePosBarcodeScanner.setValueAsync('Hello from JS!');
+              await ReactNativePosBarcodeScanner.setValueAsync(
+                "Hello from JS!"
+              );
             }}
           />
         </Group>
         <Group name="Events">
           <Text>{onChangePayload?.value}</Text>
-        </Group>
-        <Group name="Views">
-          <ReactNativePosBarcodeScannerView
-            url="https://www.example.com"
-            onLoad={({ nativeEvent: { url } }) => console.log(`Loaded: ${url}`)}
-            style={styles.view}
-          />
         </Group>
       </ScrollView>
     </SafeAreaView>
@@ -58,13 +53,13 @@ const styles = {
   },
   group: {
     margin: 20,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 10,
     padding: 20,
   },
   container: {
     flex: 1,
-    backgroundColor: '#eee',
+    backgroundColor: "#eee",
   },
   view: {
     flex: 1,

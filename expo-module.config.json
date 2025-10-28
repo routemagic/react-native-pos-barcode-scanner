@@ -1,9 +1,11 @@
 {
-  "platforms": ["apple", "android", "web"],
+  "platforms": ["apple", "android"],
   "apple": {
     "modules": ["ReactNativePosBarcodeScannerModule"]
   },
   "android": {
-    "modules": ["expo.modules.posbarcodescanner.ReactNativePosBarcodeScannerModule"]
+    "modules": [
+      "expo.modules.posbarcodescanner.ReactNativePosBarcodeScannerModule"
+    ]
   }
 }

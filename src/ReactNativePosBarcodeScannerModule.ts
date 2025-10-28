@@ -1,6 +1,6 @@
-import { NativeModule, requireNativeModule } from 'expo';
+import { NativeModule, requireNativeModule } from "expo";
 
-import { ReactNativePosBarcodeScannerModuleEvents } from './ReactNativePosBarcodeScanner.types';
+import { ReactNativePosBarcodeScannerModuleEvents } from "./ReactNativePosBarcodeScanner.types";
 
 declare class ReactNativePosBarcodeScannerModule extends NativeModule<ReactNativePosBarcodeScannerModuleEvents> {
   PI: number;
@@ -9,4 +9,6 @@ declare class ReactNativePosBarcodeScannerModule extends NativeModule<ReactNativ
 }
 
 // This call loads the native module object from the JSI.
-export default requireNativeModule<ReactNativePosBarcodeScannerModule>('ReactNativePosBarcodeScanner');
+export default requireNativeModule<ReactNativePosBarcodeScannerModule>(
+  "ReactNativePosBarcodeScanner"
+);
