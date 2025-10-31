@@ -1,6 +1,6 @@
 {
   "name": "react-native-pos-barcode-scanner",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "An expo module to enable POS barcode scanning support on POS android devices",
   "main": "build/index.js",
   "types": "build/index.d.ts",
