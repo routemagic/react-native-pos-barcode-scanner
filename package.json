@@ -19,21 +19,39 @@
     "react-native",
     "expo",
     "react-native-pos-barcode-scanner",
-    "ReactNativePosBarcodeScanner"
+    "ReactNativePosBarcodeScanner",
+    "barcode",
+    "scanner",
+    "barcode-scanner",
+    "pos",
+    "point-of-sale",
+    "hardware",
+    "zebra",
+    "unitech",
+    "chainway",
+    "k-touch",
+    "datwedge",
+    "android",
+    "expo-module"
   ],
-  "repository": "https://github.com/vasu2001/react-native-pos-barcode-scanner",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/routemagic/react-native-pos-barcode-scanner.git"
+  },
   "bugs": {
-    "url": "https://github.com/vasu2001/react-native-pos-barcode-scanner/issues"
+    "url": "https://github.com/routemagic/react-native-pos-barcode-scanner/issues"
   },
   "author": "Vasu <vasu@datainsights.ae> (https://github.com/vasu2001)",
   "license": "MIT",
-  "homepage": "https://github.com/vasu2001/react-native-pos-barcode-scanner#readme",
-  "dependencies": {},
+  "homepage": "https://github.com/routemagic/react-native-pos-barcode-scanner#readme",
+  "dependencies": {
+  },
   "devDependencies": {
     "@types/react": "~19.1.0",
     "expo-module-scripts": "^5.0.7",
     "expo": "^54.0.18",
-    "react-native": "0.81.5"
+    "react-native": "0.81.5",
+    "expo-modules-core": "~3.0.22"
   },
   "peerDependencies": {
     "expo": "*",

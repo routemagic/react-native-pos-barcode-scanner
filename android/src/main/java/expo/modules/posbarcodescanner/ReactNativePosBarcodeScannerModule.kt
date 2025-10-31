@@ -1,50 +1,154 @@
 package expo.modules.posbarcodescanner
 
+import android.app.Activity
+import android.content.Context
+import android.device.ScanManager
+import android.util.Log
+import androidx.appcompat.app.AppCompatActivity
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
-import java.net.URL
 
 class ReactNativePosBarcodeScannerModule : Module() {
-  // Each module class must implement the definition function. The definition consists of components
-  // that describes the module's functionality and behavior.
-  // See https://docs.expo.dev/modules/module-api for more details about available components.
-  override fun definition() = ModuleDefinition {
-    // Sets the name of the module that JavaScript code will use to refer to the module. Takes a string as an argument.
-    // Can be inferred from module's class name, but it's recommended to set it explicitly for clarity.
-    // The module will be accessible from `requireNativeModule('ReactNativePosBarcodeScanner')` in JavaScript.
-    Name("ReactNativePosBarcodeScanner")
+   private var receiverManager: BarcodeReceiverManager? = null
+    private var scanManager: ScanManager? = null
+    private var chainwayContext: BarcodeScannerChainwayContext? = null
 
-    // Defines constant property on the module.
-    Constant("PI") {
-      Math.PI
+    override fun definition() = ModuleDefinition {
+        Name("DiBarcodeScanner")
+
+        // Event sent to React Native when barcode is scanned
+        Events("onBarcodeScanned")
+
+        // Async function to start scan
+        AsyncFunction("startScan") {
+            performScan()
+        }
+
+        // Lifecycle: Initialize when module is created
+        OnCreate {
+            initializeScanner()
+        }
+
+        // Lifecycle: Cleanup when module is destroyed
+        OnDestroy {
+            cleanup()
+        }
+
+        // Activity lifecycle hooks
+        OnActivityEntersForeground {
+            onResume()
+        }
+
+        OnActivityEntersBackground {
+            onPause()
+        }
     }
 
-    // Defines event names that the module can send to JavaScript.
-    Events("onChange")
+    private fun initializeScanner() {
+        val context = appContext.reactContext ?: run {
+            Log.w(TAG, "ReactContext is null, cannot initialize scanner")
+            return
+        }
 
-    // Defines a JavaScript synchronous function that runs the native code on the JavaScript thread.
-    Function("hello") {
-      "Hello world! 👋"
+        when {
+            BarcodeScannerSupport.deviceSupportsScanManager() -> {
+                initializeScanManager(context)
+            }
+            BarcodeScannerSupport.deviceSupportsScanIntent() -> {
+                initializeScanIntent(context)
+            }
+            BarcodeScannerSupport.deviceIsChainway() -> {
+                initializeChainway()
+            }
+        }
     }
 
-    // Defines a JavaScript function that always returns a Promise and whose native code
-    // is by default dispatched on the different thread than the JavaScript runtime runs on.
-    AsyncFunction("setValueAsync") { value: String ->
-      // Send an event to JavaScript.
-      sendEvent("onChange", mapOf(
-        "value" to value
-      ))
+    private fun initializeScanManager(context: Context) {
+        try {
+            scanManager = ScanManager()
+            scanManager?.openScanner()
+            scanManager?.switchOutputMode(0)
+
+            receiverManager = BarcodeReceiverManager(
+                context = context,
+                onBarcodeReceived = { barcode ->
+                    sendEvent("onBarcodeScanned", mapOf("barCode" to barcode))
+                }
+            )
+            receiverManager?.registerScanManagerReceiver(scanManager)
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to initialize ScanManager", e)
+            scanManager = null
+        }
     }
 
-    // Enables the module to be used as a native view. Definition components that are accepted as part of
-    // the view definition: Prop, Events.
-    View(ReactNativePosBarcodeScannerView::class) {
-      // Defines a setter for the `url` prop.
-      Prop("url") { view: ReactNativePosBarcodeScannerView, url: URL ->
-        view.webView.loadUrl(url.toString())
-      }
-      // Defines an event that the view can send to JavaScript.
-      Events("onLoad")
+    private fun initializeScanIntent(context: Context) {
+        val activity = appContext.currentActivity ?: run {
+            Log.w(TAG, "Current activity is null, cannot initialize intent scanner")
+            return
+        }
+
+        receiverManager = BarcodeReceiverManager(
+            context = context,
+            onBarcodeReceived = { barcode ->
+                sendEvent("onBarcodeScanned", mapOf("barCode" to barcode))
+            }
+        )
+        receiverManager?.registerIntentReceiver(activity)
     }
-  }
+
+    private fun initializeChainway() {
+        val activity = appContext.currentActivity as? AppCompatActivity ?: run {
+            Log.w(TAG, "Current activity is not AppCompatActivity, cannot initialize Chainway")
+            return
+        }
+
+        chainwayContext = BarcodeScannerChainwayContext(activity) { barcode ->
+            sendEvent("onBarcodeScanned", mapOf("barCode" to barcode))
+        }
+        chainwayContext?.open()
+    }
+
+    private fun performScan(): Boolean {
+        return when {
+            BarcodeScannerSupport.deviceSupportsScanManager() -> {
+                scanManager?.startDecode() ?: false
+            }
+            BarcodeScannerSupport.deviceSupportsScanIntent() -> {
+                appContext.currentActivity?.let { activity ->
+                    BarcodeScannerSupport.startScan(activity)
+                } ?: false
+            }
+            BarcodeScannerSupport.deviceIsChainway() -> {
+                chainwayContext?.scan() ?: false
+            }
+            else -> false
+        }
+    }
+
+    private fun onResume() {
+        // Receivers are already registered in OnCreate
+        // Just ensure scanManager is ready if needed
+    }
+
+    private fun onPause() {
+        // Stop any active scan
+        scanManager?.stopDecode()
+    }
+
+    private fun cleanup() {
+        Log.d(TAG, "Cleaning up barcode scanner resources")
+
+        receiverManager?.unregisterReceivers()
+        scanManager?.closeScanner()
+        chainwayContext?.close()
+
+        receiverManager = null
+        scanManager = null
+        chainwayContext = null
+    }
+
+    companion object {
+        private const val TAG = "DiBarcodeScannerModule"
+    }
 }

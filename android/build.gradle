@@ -41,3 +41,29 @@ android {
     abortOnError false
   }
 }
+
+repositories {
+  mavenCentral()
+  maven {
+    url 'https://gitlab.com/api/v4/projects/46939767/packages/maven'
+    name "GitLab"
+  }
+  flatDir {
+    dirs 'libs'
+  }
+}
+
+dependencies {
+  implementation project(':expo-modules-core')
+  implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:${getKotlinVersion()}"
+
+
+  // Chainway barcode scanner library
+  implementation "com.rscja.deviceapi:deviceapi:1.0.0"
+
+  // Unitech ScanManager library
+  implementation files('libs/platform_sdk_v2.3.602.jar')
+
+  // AndroidX dependencies - used for AppCompatActivity, ContextCompat
+  implementation 'androidx.appcompat:appcompat:1.7.1'
+}

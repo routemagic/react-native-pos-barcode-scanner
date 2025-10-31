@@ -15,7 +15,7 @@ Pod::Spec.new do |s|
     :tvos => '15.1'
   }
   s.swift_version  = '5.9'
-  s.source         = { git: 'https://github.com/vasu2001/react-native-pos-barcode-scanner' }
+  s.source         = { git: 'https://github.com/routemagic/react-native-pos-barcode-scanner' }
   s.static_framework = true
 
   s.dependency 'ExpoModulesCore'
